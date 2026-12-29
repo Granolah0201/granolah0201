@@ -1,0 +1,47 @@
+=== NEW EXAM 2017-01..2026-11
+SPY hold                                       CAGR  14.5 vol 18.2 Sh  0.70 DD   -34 beta  1.00 alpha  -0.0 (t -103.8) wkwin  58 worstyr -18.2 losing 2/10
+60/40 SPY/TLT                                  CAGR   8.9 vol 11.7 Sh  0.57 DD   -27 beta  0.56 alpha  -0.4 (t -0.2) wkwin  58 worstyr -22.8 losing 2/10
+A1 month-end laggard                           CAGR  10.0 vol  7.5 Sh  0.97 DD    -7 beta  0.09 alpha   6.2 (t  2.9) wkwin  83 worstyr   0.4 losing 0/10
+    2017-21                                    CAGR   8.8 vol  7.5 Sh  1.02 DD    -7 beta  0.07 alpha   6.5 (t  2.2) wkwin  81 worstyr   0.4 losing 0/5
+    2022-26                                    CAGR  11.2 vol  7.5 Sh  0.92 DD    -6 beta  0.12 alpha   6.0 (t  2.0) wkwin  86 worstyr   4.8 losing 0/5
+A2 junk trend lag1                             CAGR   3.5 vol  2.5 Sh  0.37 DD    -5 beta  0.04 alpha   0.4 (t  0.4) wkwin  74 worstyr  -3.4 losing 2/10
+    2017-21                                    CAGR   4.0 vol  2.3 Sh  1.23 DD    -3 beta  0.04 alpha   2.2 (t  1.8) wkwin  74 worstyr  -0.2 losing 1/5
+    2022-26                                    CAGR   3.0 vol  2.8 Sh -0.37 DD    -5 beta  0.05 alpha  -1.4 (t -1.1) wkwin  74 worstyr  -3.4 losing 1/5
+B1 sector weak close (open)                    CAGR   9.9 vol 10.3 Sh  0.73 DD   -20 beta  0.43 alpha   2.0 (t  0.9) wkwin  66 worstyr  -9.5 losing 1/10
+    2017-21                                    CAGR  12.0 vol 11.0 Sh  0.99 DD   -20 beta  0.45 alpha   2.9 (t  0.9) wkwin  67 worstyr  -9.5 losing 1/5
+    2022-26                                    CAGR   7.8 vol  9.5 Sh  0.42 DD   -11 beta  0.40 alpha   0.8 (t  0.3) wkwin  64 worstyr   2.4 losing 0/5
+A1 month-end laggard           one-sided p 0.0017  Holm 0.0052
+B1 sector weak close (open)    one-sided p 0.1730  Holm 0.3459
+A2 junk trend lag1             one-sided p 0.3362  Holm 0.3459
+A1 vs SPY+TLT alpha 6.3 t 3.08
+A2 vs SPY+IEF+fund alpha 0.4 t 0.42
+=== OLD EXAM
+A1 stand-ins 1986-2002                         CAGR   8.8 vol  7.3 Sh  0.51 DD   -13 beta  0.15 alpha   2.7 (t  1.6) wkwin  85 worstyr  -4.8 losing 2/17
+  vs both held: alpha 2.5 t 1.50
+A2 1980-2002                                   CAGR  12.4 vol  4.4 Sh  1.23 DD    -7 beta  0.02 alpha   5.3 (t  5.2) wkwin  84 worstyr   1.1 losing 0/23
+   fund held                                   CAGR   9.5 vol  5.3 Sh  0.54 DD   -13 beta  0.04 alpha   2.7 (t  2.1) wkwin  74 worstyr  -5.8 losing 4/23
+B1 sectors 1999-2002                           CAGR   1.6 vol 13.0 Sh -0.11 DD   -23 beta  0.44 alpha   2.2 (t  0.6) wkwin  59 worstyr  -6.3 losing 3/4
+=== A1 trades
+SPY/TLT 2017-26          n=119 win 61% avg +0.65 (t 3.8) no best2 +0.56 worst -3.4 | winner instead +0.03 | coinflip p 0.009 | |gap| corr +0.18 | laggard next wk -0.78
+  2017-21                n=60 win 62% avg +0.65 (t 2.8) no best2 +0.49 worst -3.2 | winner instead -0.07 | coinflip p 0.047 | |gap| corr +0.05 | laggard next wk -0.32
+  2022-26                n=59 win 59% avg +0.65 (t 2.6) no best2 +0.49 worst -3.4 | winner instead +0.14 | coinflip p 0.049 | |gap| corr +0.28 | laggard next wk -1.24
+  bought SPY             n=45 win 71% avg +1.10 (t 3.4) no best2 +0.87 worst -3.2 | winner instead +0.13 | coinflip p 0.010 | |gap| corr +0.34 | laggard next wk -0.05
+  bought TLT             n=74 win 54% avg +0.38 (t 2.0) no best2 +0.27 worst -3.4 | winner instead -0.02 | coinflip p 0.129 | |gap| corr +0.15 | laggard next wk -1.22
+SPY/IEF 2017-26          n=119 win 60% avg +0.46 (t 3.2) no best2 +0.37 worst -3.4 | winner instead +0.14 | coinflip p 0.069 | |gap| corr +0.23 | laggard next wk -0.50
+IWM/TLT 2017-26          n=119 win 60% avg +0.77 (t 4.4) no best2 +0.66 worst -3.0 | winner instead -0.15 | coinflip p 0.001 | |gap| corr +0.22 | laggard next wk -0.36
+EFA/TLT 2017-26          n=119 win 61% avg +0.54 (t 3.2) no best2 +0.46 worst -8.9 | winner instead -0.14 | coinflip p 0.002 | |gap| corr +0.15 | laggard next wk -0.27
+QQQ/TLT 2017-26          n=119 win 55% avg +0.59 (t 2.9) no best2 +0.48 worst -4.5 | winner instead +0.22 | coinflip p 0.107 | |gap| corr +0.26 | laggard next wk -0.75
+VFINX/VUSTX 1986-2002    n=197 win 60% avg +0.41 (t 2.9) no best2 +0.33 worst -12.1 | winner instead +0.25 | coinflip p 0.173 | |gap| corr +0.03 | laggard next wk -0.29
+entry        2017   2018   2019   2020   2021   2022   2023   2024   2025   2026
+count       12.00  12.00  12.00  12.00  12.00  12.00  12.00  12.00  12.00  11.00
+sum          7.76  16.51   5.57   8.69   0.59   9.86   5.46  10.82  10.05   2.38
+<lambda_0>   8.00   9.00   9.00   6.00   5.00   8.00   8.00   7.00   8.00   4.00
+         entry       exit   gap bought   ret  other  nextweek
+111 2026-04-23 2026-04-30  8.70    TLT -1.13   1.38     -1.39
+112 2026-05-21 2026-05-29  4.62    TLT  1.77   1.79      2.08
+113 2026-06-23 2026-06-30 -3.69    SPY  1.74   0.20      1.84
+114 2026-07-24 2026-07-31  2.26    TLT -1.26   1.04     -2.49
+115 2026-08-24 2026-08-31  1.42    TLT -0.11   0.41      0.14
+116 2026-09-23 2026-09-30  2.47    TLT -3.39  -0.73     -2.32
+117 2026-10-23 2026-10-30 -5.35    SPY -0.62   0.55     -3.22
+118 2026-11-20 2026-11-30 -8.66    SPY  6.19   0.01      0.00

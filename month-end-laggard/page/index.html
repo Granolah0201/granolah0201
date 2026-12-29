@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Month-end laggard trade</title>
+<meta name="claude:search" content="A trading strategy report on a once-a-month rule: buy whichever of SPY or TLT did worse, five trading days before month end, and sell at the last close. Shows results by year as a bar chart, the steps, the next twelve trade dates, a comparison with holding SPY, weak spots, and a TradingView indicator script to copy. Also known as month-end rebalancing trade, backtest report.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#eaf2fa);--soft:light-dark(#4a5b70,#a9bacb);--line:light-dark(#d5dee7,#26384d);--sky:light-dark(#4fb3e8,#123a5a);--on:light-dark(#10223a,#eaf2fa);--seen:light-dark(#0b6fa8,#2f8fc4);--lock:#e8590c;--tint:light-dark(#e6f4fc,#10253a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}.band>*{max-width:1160px;margin-inline:auto}
+h1,h2,h3,b.n{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(25px,3vw,34px);margin-bottom:18px}h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}.sky{background:var(--sky);color:var(--on)}.tint{background:var(--tint)}
+.sky p{font-size:18px;margin-top:14px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:24px}b.n{display:block;font-size:clamp(28px,4vw,44px)}.figs span{font-size:15px;line-height:1.35;display:block;margin-top:4px}
+svg{display:block;width:100%;height:320px}svg text{font:13px Inter,sans-serif;fill:var(--soft)}rect.hit{fill:transparent;outline:none}rect.hit:hover+path,rect.hit:focus+path{opacity:.72}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;margin-bottom:8px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}
+#tip{min-height:25px;font-size:15px;color:var(--soft)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.week{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:4px 0 26px}.week div{background:var(--sky);color:var(--on);padding:12px 6px;text-align:center;font-size:14px;line-height:1.3}.week b{display:block;font:600 20px Outfit,sans-serif}.week .go{background:var(--lock);color:#10223a}
+.dates{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 28px}.dates div{border-top:1px solid var(--line);padding:10px 0;font-size:15px}.dates b{display:block;font:600 18px Outfit,sans-serif}.dates .next{border-top:4px solid var(--lock);padding-top:7px}.dates .old{color:var(--soft)}
+.bar{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:4px 18px;padding:10px 0;align-items:center}.bar em{font-style:normal;font-size:14px;color:var(--soft);display:block}.bar>div:last-child{display:flex;align-items:center;gap:10px}.bar i{height:22px;border-radius:0 4px 4px 0;flex:none}
+ul{margin:0;padding-left:20px}li{margin-bottom:9px;max-width:72ch}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}summary::before{content:"+";width:20px}details[open] summary::before{content:"–"}
+pre{overflow:auto;max-height:420px;background:var(--tint);padding:16px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0}
+button{min-height:44px;padding:0 20px;border:0;border-radius:6px;background:var(--lock);color:#10223a;font:600 16px Inter,sans-serif;cursor:pointer;margin-bottom:12px}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:700px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr)}.week b{font-size:16px}.week div{font-size:13px;padding:10px 2px}svg{height:260px}}
+</style></head><body>
+<header class="band sky">
+<h1>One trade a month passed our tests</h1>
+<p>Five trading days before month end, buy whichever has done worse that month: SPY (stocks) or TLT (long-term Treasury bonds). Sell at the month’s last close. Two Claudes ran about 1,600 tests, and this was the only idea to pass on years we had locked away.</p>
+<div class="figs"><div><b class="n">119</b><span>trades on the locked years, Jan 2017 to Nov 2026</span></div><div><b class="n">61%</b><span>of them made money</span></div><div><b class="n">+0.65%</b><span>average per trade, after costs</span></div><div><b class="n">+0.35%</b><span>our cautious guess for future trades</span></div></div>
+</header>
+<section class="band">
+<h2>Results added up, year by year</h2>
+<div class="key"><span><i style="background:var(--seen)"></i>Years we searched, 2002–2016</span><span><i style="background:var(--lock)"></i>Locked years, 2017–2026</span></div>
+<svg id="chart" role="img" aria-label="Sum of trade results per year. The table below has every value."></svg>
+<div id="tip" aria-live="polite">Point at or tap a bar for its trades.</div>
+<details><summary>Show the numbers</summary><div style="overflow-x:auto"><table><thead><tr><th>Year</th><th>Trades</th><th>Won</th><th>Sum</th></tr></thead><tbody id="tb"></tbody></table></div></details>
+<p style="font-size:14px;color:var(--soft);margin-top:10px">2002 has five trades because TLT began that July. 2026 runs to November. Sums include dividends and 0.03% cost per side.</p>
+</section>
+<section class="band tint">
+<h2>How to do it</h2>
+<div class="week"><div class="go"><b>Fri 22</b>Buy at close</div><div><b>Mon 25</b>Hold</div><div><b>Tue 26</b>Hold</div><div><b>Wed 27</b>Hold</div><div><b>Thu 28</b>Hold</div><div class="go"><b>Fri 29</b>Sell at close</div></div>
+<div class="three"><div><h3>Compare</h3><p>On decision day, about 10 minutes before the close, look at how SPY and TLT have done since last month’s final close. January 2027 is shown above.</p></div><div><h3>Buy the worse one</h3><p>Buy it at or just before the close. If you wait until the next morning, and sell a morning late too, the edge fell by almost half.</p></div><div><h3>Sell on the last day</h3><p>Sell at the month’s final close, win or lose. The bought fund tended to lag in the first week of the next month, so don’t hang on.</p></div></div>
+</section>
+<section class="band">
+<h2>Your next dates</h2>
+<div class="dates" id="dates"></div>
+</section>
+<section class="band tint">
+<h2>It made less than simply holding SPY</h2>
+<p>What $1,000 became from January 2017 to November 2026. The rule was invested only about a quarter of the time, and its worst drop was much smaller. Money between trades is assumed to earn Treasury bill interest.</p>
+<div id="bars"></div>
+<p style="margin-top:12px">The last two combinations were put together after the exam, so they have not had a fair test. Treat them as ideas, not results.</p>
+</section>
+<section class="band">
+<h2>Why it might work, and why it might stop</h2>
+<div class="three"><div><h3>Who is on the other side</h3><p>Pension and balanced funds keep a fixed mix of stocks and bonds. When one runs ahead, many sell it and buy the other around month end. This rule buys first. A <a href="https://www.nber.org/papers/w33554" style="color:inherit">2025 research paper</a> describes the same effect.</p></div><div><h3>Others know</h3><p>Because that paper is public, more people can copy the trade. We also can’t call our exam fully blind: the idea was already known, and the paper may have used some of the same years.</p></div><div><h3>2026 has been poor</h3><p>Only 4 of 11 trades won, and one trade in November kept the year positive. That could be bad luck or the edge fading. Eleven trades can’t tell us which.</p></div></div>
+<h3 style="margin-top:26px">Other weak spots</h3>
+<ul><li>From 1986 to 2002, using similar mutual funds, the trade made money, but picking the laggard added little that we could prove.</li><li>The worst single trade since 2003 lost 5.6%. In August 1998 it would have lost 12.1%.</li><li>TLT trades were weaker (+0.38% on average) than SPY trades (+1.10%) in the locked years.</li><li>At our cautious guess, $5,000 earns about $17 a trade, or about $210 a year before tax. About one year in four would still lose money.</li></ul>
+<h3 style="margin-top:26px">A sensible way to start</h3>
+<p>Paper trade it or use a small amount. Write down both funds’ results each month. If the one you bought hasn’t beaten the other on average after 24 trades, stop.</p>
+</section>
+<section class="band tint">
+<h2>What we tried that failed</h2>
+<div class="three"><div><h3>Failed the locked years</h3><p>A junk-bond trend rule, and a daily rule that buys sector funds after weak closes. Both looked good before 2017, then had no edge we could prove.</p></div><div><h3>Broken by the other Claude</h3><p>A slow trend rule on stocks, bonds and gold. Its gains came from owning all three, not from the timing.</p></div><div><h3>Never got that far</h3><p>Weekly winners and losers, overnight holding, weekday effects, volume, VIX signals and one market leading another. After costs, none held up well enough to enter.</p></div></div>
+</section>
+<section class="band">
+<h2>Put it on TradingView</h2>
+<ul style="margin-bottom:18px"><li>Open SPY or TLT on the 1 day chart. One indicator covers both funds.</li><li>Open Pine Editor, paste the script, then choose Add to chart.</li><li>For reminders, create an alert on the indicator and pick “Any alert() function call”. It fires on decision day and on sell day.</li></ul>
+<p>The script’s logic matches all 119 trades in our records, but it has not been run inside TradingView. If it shows an error, send me the message.</p>
+<button id="copy" type="button">Copy the script</button>
+<pre id="code" tabindex="0">//@version=6
+// Month-end laggard: SPY vs TLT.
+// Decide at the close that leaves 5 trading days in the month: buy whichever of SPY / TLT has done WORSE
+// so far this month (dividends included). Sell it at the last close of the month.
+// Put it on a 1 day chart of SPY or TLT. One indicator covers both funds.
+indicator(&quot;Month-end laggard (SPY vs TLT)&quot;, &quot;Month-end laggard&quot;, overlay = true, max_labels_count = 500)
+
+int   holdDays  = input.int(5, &quot;Trading days held&quot;, minval = 1, maxval = 10, tooltip = &quot;5 is the tested value. Other values were not tested on the locked years.&quot;)
+float costPct   = input.float(0.03, &quot;Cost per side (%)&quot;, minval = 0, step = 0.01)
+int   statsFrom = input.int(2017, &quot;Count results from year&quot;, minval = 2002, tooltip = &quot;2017 onward was locked away while the rule was being chosen.&quot;)
+
+if not timeframe.isdaily or timeframe.multiplier != 1
+    runtime.error(&quot;Please switch this chart to the 1 day timeframe.&quot;)
+
+string NY = &quot;America/New_York&quot;
+
+// ---- US market calendar: only the holidays that can fall in the back half of a month ----
+goodFriday(int y) =&gt;
+    int a = y % 19
+    int b = int(y / 100)
+    int c = y % 100
+    int d = int(b / 4)
+    int e = b % 4
+    int g = int((8 * b + 13) / 25)
+    int h = (19 * a + b - d - g + 15) % 30
+    int i = int(c / 4)
+    int k = c % 4
+    int m = (32 + 2 * e + 2 * i - h - k) % 7
+    int n = int((a + 11 * h + 22 * m) / 451)
+    int s = h + m - 7 * n + 114
+    int em = int(s / 31)
+    int ed = s % 31 + 1
+    ed &gt; 2 ? em * 100 + ed - 2 : (em - 1) * 100 + 29 + ed
+
+isSession(int y, int m, int d, int gf) =&gt;
+    int  w = dayofweek(timestamp(NY, y, m, d, 12, 0), NY)
+    int  nth = int((d - 1) / 7) + 1
+    bool weekend = w == 1 or w == 7
+    bool monday3 = (m == 1 or m == 2) and w == 2 and nth == 3
+    bool memorial = m == 5 and w == 2 and d &gt;= 25
+    bool june = y &gt;= 2022 and m == 6 and (d == 19 or (d == 18 and w == 6) or (d == 20 and w == 2))
+    bool thanks = m == 11 and w == 5 and nth == 4
+    bool xmas = m == 12 and (d == 25 or (d == 24 and w == 6) or (d == 26 and w == 2))
+    not (weekend or monday3 or memorial or june or thanks or xmas or m * 100 + d == gf)
+
+daysIn(int y, int m) =&gt;
+    bool leap = (y % 4 == 0 and y % 100 != 0) or y % 400 == 0
+    m == 2 ? (leap ? 29 : 28) : m == 4 or m == 6 or m == 9 or m == 11 ? 30 : 31
+
+sessionsLeft(int y, int m, int d) =&gt;
+    int last = daysIn(y, m)
+    int gf = goodFriday(y)
+    int n = 0
+    if d &lt; last
+        for i = d + 1 to last
+            if isSession(y, m, i, gf)
+                n += 1
+    n
+
+// ---- Dividend-adjusted closes and month-to-date returns ----
+float spy = request.security(ticker.modify(&quot;AMEX:SPY&quot;, adjustment = adjustment.dividends), &quot;1D&quot;, close)
+float tlt = request.security(ticker.modify(&quot;NASDAQ:TLT&quot;, adjustment = adjustment.dividends), &quot;1D&quot;, close)
+
+int yr = year(time, NY)
+int mo = month(time, NY)
+int dy = dayofmonth(time, NY)
+int left = sessionsLeft(yr, mo, dy)
+
+var float spyBase = na
+var float tltBase = na
+var float entryPx = na
+var int   pick    = 0  // 1 = SPY, -1 = TLT, 0 = no trade
+var int   trades  = 0
+var int   wins    = 0
+var float total   = 0.0
+
+if mo != nz(mo[1], mo)
+    spyBase := spy[1]
+    tltBase := tlt[1]
+    pick := 0
+
+float spyMtd = 100 * (spy / spyBase - 1)
+float tltMtd = 100 * (tlt / tltBase - 1)
+bool  ready   = not na(spyMtd) and not na(tltMtd)
+bool  decide  = ready and left == holdDays
+bool  sellNow = pick != 0 and left == 0
+int   held    = pick
+float openRet = pick == 0 ? na : 100 * ((pick == 1 ? spy : tlt) / entryPx - 1) - 2 * costPct
+
+if decide
+    pick := spyMtd &gt; tltMtd ? -1 : 1
+    held := pick
+    entryPx := pick == 1 ? spy : tlt
+    openRet := na
+    label.new(bar_index, low, pick == 1 ? &quot;Buy SPY&quot; : &quot;Buy TLT&quot;, yloc = yloc.belowbar, style = label.style_label_up, color = pick == 1 ? color.blue : color.orange, textcolor = color.white, size = size.small)
+
+if sellNow
+    label.new(bar_index, high, &quot;Sell &quot; + (held == 1 ? &quot;SPY &quot; : &quot;TLT &quot;) + str.tostring(openRet, &quot;#.##&quot;) + &quot;%&quot;, yloc = yloc.abovebar, style = label.style_label_down, color = openRet &gt; 0 ? color.teal : color.red, textcolor = color.white, size = size.small)
+    if yr &gt;= statsFrom
+        trades += 1
+        wins += openRet &gt; 0 ? 1 : 0
+        total += openRet
+    pick := 0
+
+bgcolor(held != 0 ? color.new(held == 1 ? color.blue : color.orange, 90) : na, title = &quot;Holding&quot;)
+
+// ---- Alerts: choose &quot;Any alert() function call&quot;. They fire at the first price of the day, leaving time to act by the close ----
+string heldName = held == 1 ? &quot;SPY&quot; : &quot;TLT&quot;
+if barstate.isrealtime and decide
+    alert(&quot;Month-end laggard: DECISION DAY. Laggard right now is &quot; + heldName + &quot;. Check again about 10 minutes before the close, then buy the laggard at the close.&quot;, alert.freq_once_per_bar)
+if barstate.isrealtime and sellNow
+    alert(&quot;Month-end laggard: SELL DAY. Sell &quot; + heldName + &quot; at today&#x27;s close.&quot;, alert.freq_once_per_bar)
+
+// ---- Panel ----
+var table t = table.new(position.top_right, 2, 6, bgcolor = color.new(color.black, 10), border_width = 1)
+row(int r, string a, string b, color c) =&gt;
+    table.cell(t, 0, r, a, text_color = color.silver, text_halign = text.align_left, text_size = size.small)
+    table.cell(t, 1, r, b, text_color = c, text_halign = text.align_right, text_size = size.small)
+
+if barstate.islast
+    string todo = decide ? &quot;BUY &quot; + heldName + &quot; at today&#x27;s close&quot; : sellNow ? &quot;SELL &quot; + heldName + &quot; at today&#x27;s close&quot; : held != 0 ? &quot;Hold &quot; + heldName + &quot;, sell in &quot; + str.tostring(left) + (left == 1 ? &quot; trading day&quot; : &quot; trading days&quot;) : left &gt; holdDays ? &quot;Wait &quot; + str.tostring(left - holdDays) + (left - holdDays == 1 ? &quot; trading day&quot; : &quot; trading days&quot;) : &quot;Wait for next month&quot;
+    row(0, &quot;Today&quot;, todo, color.yellow)
+    row(1, &quot;SPY this month&quot;, str.tostring(spyMtd, &quot;#.##&quot;) + &quot;%&quot;, color.white)
+    row(2, &quot;TLT this month&quot;, str.tostring(tltMtd, &quot;#.##&quot;) + &quot;%&quot;, color.white)
+    row(3, &quot;Laggard now&quot;, spyMtd &gt; tltMtd ? &quot;TLT&quot; : &quot;SPY&quot;, color.white)
+    row(4, &quot;Open trade&quot;, na(openRet) ? &quot;none&quot; : heldName + &quot; &quot; + str.tostring(openRet, &quot;#.##&quot;) + &quot;%&quot;, color.white)
+    row(5, &quot;Since &quot; + str.tostring(statsFrom), trades &gt; 0 ? str.tostring(trades) + &quot; trades, &quot; + str.tostring(100.0 * wins / trades, &quot;#&quot;) + &quot;% won, avg &quot; + str.tostring(total / trades, &quot;#.##&quot;) + &quot;%&quot; : &quot;none&quot;, color.white)
+</pre>
+<p style="font-size:14px;color:var(--soft);margin-top:16px">Past results don’t guarantee future ones. This is research, not personal financial advice.</p>
+</section>
+<script>
+{
+const Y=[[2002,5,1,-6.2],[2003,12,5,1.6],[2004,12,9,10.6],[2005,12,6,-0.9],[2006,12,8,5.8],[2007,12,7,2.6],[2008,12,7,32.6],[2009,12,7,0.9],[2010,12,8,0.5],[2011,12,9,17.0],[2012,12,9,13.8],[2013,12,8,2.6],[2014,12,9,10.8],[2015,12,6,3.2],[2016,12,8,5.5],[2017,12,8,7.8],[2018,12,9,16.5],[2019,12,9,5.6],[2020,12,6,8.7],[2021,12,5,0.6],[2022,12,8,9.9],[2023,12,8,5.5],[2024,12,7,10.8],[2025,12,8,10.1],[2026,11,4,2.4]],D=[["2026-12-23","2026-12-31"],["2027-01-22","2027-01-29"],["2027-02-19","2027-02-26"],["2027-03-23","2027-03-31"],["2027-04-23","2027-04-30"],["2027-05-21","2027-05-28"],["2027-06-23","2027-06-30"],["2027-07-23","2027-07-30"],["2027-08-24","2027-08-31"],["2027-09-23","2027-09-30"],["2027-10-22","2027-10-29"],["2027-11-22","2027-11-30"]],$=i=>document.getElementById(i),f=(v,d=1)=>(v<0?'−':'+')+Math.abs(v).toFixed(d)+'%';
+$('tb').innerHTML=Y.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${f(r[3])}</td></tr>`).join('');
+const say=i=>{const r=Y[i];$('tip').textContent=`${r[0]}: ${f(r[3])} in total, ${r[2]} of ${r[1]} trades won`};
+const draw=()=>{const s=$('chart'),W=s.clientWidth,H=s.clientHeight,L=44,B=26,T=20,lo=-10,hi=35,y=v=>T+(hi-v)/(hi-lo)*(H-T-B),step=(W-L)/Y.length,w=Math.min(24,step-3);
+let o=[-10,0,10,20,30].map(v=>`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--${v?'line':'soft'})"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v<0?'−'+-v:v}%</text>`).join('');
+Y.forEach((r,i)=>{const x=L+i*step+(step-w)/2,a=y(0),b=y(r[3]),k=Math.min(4,Math.abs(a-b)),d=b<a?1:-1;
+o+=`<rect class="hit" data-i="${i}" tabindex="0" aria-label="${r[0]} ${f(r[3])}" x="${L+i*step}" y="${T}" width="${step}" height="${H-T-B}"/><path pointer-events="none" fill="var(--${r[0]<2017?'seen':'lock'})" d="M${x} ${a}V${b+d*k}Q${x} ${b} ${x+k} ${b}H${x+w-k}Q${x+w} ${b} ${x+w} ${b+d*k}V${a}Z"/>`;
+if([2002,2008,2014,2020,2026].includes(r[0]))o+=`<text x="${Math.min(x+w/2,W-16)}" y="${H-6}" text-anchor="middle">${r[0]}</text>`;
+if(r[0]===2008||r[0]===2018)o+=`<text x="${x+w/2}" y="${b-7}" text-anchor="middle" style="fill:var(--ink);font-weight:600">${f(r[3],0)}</text>`});
+s.innerHTML=o;s.querySelectorAll('.hit').forEach(e=>{for(const t of['pointerenter','focus','click'])e.addEventListener(t,()=>say(+e.dataset.i))})};
+const ro=new ResizeObserver(draw);ro.observe($('chart'));
+const p=s=>{const[a,b,c]=s.split('-');return new Date(a,b-1,c)},n=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}),now=new Date();now.setHours(0,0,0,0);
+const nx=D.findIndex(d=>p(d[0])>=now);
+$('dates').innerHTML=D.map((d,i)=>`<div class="${i===nx?'next':p(d[0])<now?'old':''}"><b>${p(d[0]).toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b>Buy ${n(p(d[0]))}, sell ${n(p(d[1]))}${i===nx?'<br>Next one to act on':p(d[1])<now?'<br>Finished':p(d[0])<now?'<br>Already running, too late to join':''}</div>`).join('');
+const G=[['Hold SPY, swap to TLT for the last week if SPY led',4748,28,1],['Hold SPY',3817,34,0],['Month-end rule plus RSI(2) dips',3565,9,1],['Month-end rule alone',2561,7,2],['RSI(2) dips alone',1915,8,0]];
+G.sort((a,b)=>(a[3]===1)-(b[3]===1)||b[1]-a[1]);
+$('bars').innerHTML=G.map(g=>`<div class="bar"><div><b>${g[0]}</b><em>Worst drop −${g[2]}%${g[3]===1?', built after the exam':''}</em></div><div><i style="width:${g[1]/4748*78}%;background:var(--${g[3]===2?'lock':'seen'})${g[3]===1?';opacity:.5':''}"></i><b>$${g[1].toLocaleString('en-US')}</b></div></div>`).join('');
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('code'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copy').textContent='Selected. Press Ctrl+C'}});
+}
+</script></body></html>
