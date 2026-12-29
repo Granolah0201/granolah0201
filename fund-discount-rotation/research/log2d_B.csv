@@ -1,0 +1,25 @@
+0,1,2,3,4
+BTC-USD,Sat+Sun,   -19% t -1.21,     7% t  0.33,    -7% t -0.54
+BTC-USD,Fri+Sat+Sun,   -27% t -1.48,    27% t  1.08,    -2% t -0.15
+BTC-USD,Sat,   -19% t -1.43,    15% t  0.91,    -3% t -0.31
+BTC-USD,Sun,   -11% t -1.03,   -18% t -1.13,   -14% t -1.55
+BTC-USD,Sat+Sun+Mon,    12% t  0.63,    15% t  0.61,    13% t  0.86
+BTC-USD,Mon-Fri,    -1% t -0.09,   -28% t -1.31,   -14% t -1.05
+ETH-USD,Sat+Sun,   n/a,    33% t  1.27,    33% t  1.27
+ETH-USD,Fri+Sat+Sun,   n/a,    59% t  1.88,    59% t  1.88
+ETH-USD,Sat,   n/a,    31% t  1.84,    31% t  1.84
+ETH-USD,Sun,   n/a,    -9% t -0.40,    -9% t -0.40
+ETH-USD,Sat+Sun+Mon,   n/a,    23% t  0.73,    23% t  0.73
+ETH-USD,Mon-Fri,   n/a,   -54% t -2.06,   -54% t -2.06
+LTC-USD,Sat+Sun,    -0% t -0.01,    39% t  1.35,    19% t  0.94
+LTC-USD,Fri+Sat+Sun,   -22% t -0.70,    94% t  2.65,    32% t  1.34
+LTC-USD,Sat,   -12% t -0.56,    45% t  1.93,    14% t  0.90
+LTC-USD,Sun,     2% t  0.10,   -16% t -0.81,    -6% t -0.47
+LTC-USD,Sat+Sun+Mon,    11% t  0.39,    16% t  0.46,    12% t  0.54
+LTC-USD,Mon-Fri,   -21% t -0.77,   -60% t -2.05,   -39% t -1.98
+XRP-USD,Sat+Sun,   n/a,   -18% t -0.71,   -18% t -0.71
+XRP-USD,Fri+Sat+Sun,   n/a,    10% t  0.24,    10% t  0.24
+XRP-USD,Sat,   n/a,    -0% t -0.02,    -0% t -0.02
+XRP-USD,Sun,   n/a,   -29% t -1.34,   -29% t -1.34
+XRP-USD,Sat+Sun+Mon,   n/a,   -38% t -1.10,   -38% t -1.10
+XRP-USD,Mon-Fri,   n/a,    -3% t -0.10,    -3% t -0.10
